@@ -1,0 +1,26 @@
+# Series del IPC INDEC publicadas en https://apis.datos.gob.ar/series/api/series
+# Todas: nivel nacional, base diciembre 2016, frecuencia mensual.
+# Verificadas activas a mayo 2026 (último dato disponible: marzo 2026).
+#
+# Estructura: <slug>: <serie_id>
+# El slug se usa como nombre de archivo en data/raw/ y como identificador en el modelo.
+
+agregados:
+  nivel_general:    "148.3_INIVELNAL_DICI_M_26"   # IPC Nivel General Nacional
+  nucleo:           "148.3_INUCLEONAL_DICI_M_19"  # IPC Núcleo (sin estacionales ni regulados)
+  estacionales:     "148.3_IESTACINAL_DICI_M_25"  # IPC Estacionales
+  regulados:        "148.3_IREGULANAL_DICI_M_22"  # IPC Regulados
+
+divisiones:
+  alimentos_bebidas_no_alc:  "146.3_IALIMENNAL_DICI_M_45"  # Alimentos y bebidas no alcohólicas
+  bebidas_alc_tabaco:        "146.3_IBEBIDANAL_DICI_M_39"  # Bebidas alcohólicas y tabaco
+  prendas_vestir_calzado:    "146.3_IPRENDANAL_DICI_M_35"  # Prendas de vestir y calzado
+  vivienda:                  "146.3_IVIVIENNAL_DICI_M_52"  # Vivienda, agua, electricidad y otros combustibles
+  equipamiento_hogar:        "146.3_IEQUIPANAL_DICI_M_46"  # Equipamiento y mantenimiento del hogar
+  salud:                     "146.3_ISALUDNAL_DICI_M_18"   # Salud
+  transporte:                "146.3_ITRANSPNAL_DICI_M_23"  # Transporte
+  comunicaciones:            "146.3_ICOMUNINAL_DICI_M_27"  # Comunicaciones
+  recreacion_cultura:        "146.3_IRECREANAL_DICI_M_31"  # Recreación y cultura
+  educacion:                 "146.3_IEDUCACNAL_DICI_M_22"  # Educación
+  hoteles_restaurantes:      "146.3_IRESTAUNAL_DICI_M_33"  # Hoteles y restaurantes
+  bienes_servicios_varios:   "146.3_IBIENESNAL_DICI_M_36"  # Bienes y servicios varios
