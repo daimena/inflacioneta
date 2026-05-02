@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "CSVs descargados de la API de datos.gob.ar (INDEC). Cada archivo tiene una serie del IPC con frecuencia mensual."
+    meta:
+      external_location: "../data/raw/{name}_2026-05-01.csv"
+    tables:
+      # Agregados
+      - name: ipc_nivel_general
+        description: "IPC Nivel General Nacional"
+      - name: ipc_nucleo
+        description: "IPC Núcleo (sin estacionales ni regulados)"
+      - name: ipc_estacionales
+        description: "IPC Estacionales"
+      - name: ipc_regulados
+        description: "IPC Regulados"
+
+      # Divisiones
+      - name: ipc_alimentos_bebidas_no_alc
+        description: "Alimentos y bebidas no alcohólicas"
+      - name: ipc_bebidas_alc_tabaco
+        description: "Bebidas alcohólicas y tabaco"
+      - name: ipc_prendas_vestir_calzado
+        description: "Prendas de vestir y calzado"
+      - name: ipc_vivienda
+        description: "Vivienda, agua, electricidad y otros combustibles"
+      - name: ipc_equipamiento_hogar
+        description: "Equipamiento y mantenimiento del hogar"
+      - name: ipc_salud
+        description: "Salud"
+      - name: ipc_transporte
+        description: "Transporte"
+      - name: ipc_comunicaciones
+        description: "Comunicaciones"
+      - name: ipc_recreacion_cultura
+        description: "Recreación y cultura"
+      - name: ipc_educacion
+        description: "Educación"
+      - name: ipc_hoteles_restaurantes
+        description: "Hoteles y restaurantes"
+      - name: ipc_bienes_servicios_varios
+        description: "Bienes y servicios varios"
