@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_ipc
+    description: "IPC unificado en formato largo: una fila por (fecha, serie). El valor es el nivel del índice respecto de los precios de diciembre 2016"
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "day(fecha) = 1"
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - fecha
+              - serie
+    columns:
+      - name: fecha
+        description: "Primer día del mes al que corresponde la observación"
+        tests:
+          - not_null
+      - name: serie
+        description: "Identificador de la serie del IPC (nivel_general, nucleo, etc)."
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - nivel_general
+                - nucleo
+                - estacionales
+                - regulados
+                - alimentos_bebidas_no_alc
+                - bebidas_alc_tabaco
+                - prendas_vestir_calzado
+                - vivienda
+                - equipamiento_hogar
+                - salud
+                - transporte
+                - comunicaciones
+                - recreacion_cultura
+                - educacion
+                - hoteles_restaurantes
+                - bienes_servicios_varios
+      - name: grupo
+        description: "agrupador de la serie (agregado, division)"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - agregado
+                - division
+      - name: valor
+        description: "Nivel del índice IPC (siempre positivo)"
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: "> 0"
